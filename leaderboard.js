@@ -156,9 +156,9 @@
     for (const r of rows) {
       const tr = make("tr", {}, body);
       const m = methods.find(m => m.name === r.name);
-      make("td", {}, tr, r.label ?? m.label);
+      make("td", {}, tr, m.label);
       make("td", {}, tr, m.lds[0].toFixed(3));
-      for (const key of ["one_off", "per_query"]) make("td", {}, tr, r[key] === undefined ? "" : duration(r[key]));
+      for (const key of ["one_off", "per_query"]) make("td", {}, tr, duration(r[key]));
     }
   }
 
