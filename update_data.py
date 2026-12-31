@@ -25,6 +25,7 @@ FAMILY_RULES = [
 
 # Adam is the default, so only the rows without its correction say so
 ALIASES = {
+    "EKFAC + ASTRA": "EKFAC-ASTRA",
     "SOURCE": "SOURCE (no optimizer correction)",
     "SOURCE (Adam, EKFAC)": "SOURCE",
 }

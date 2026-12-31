@@ -1,11 +1,11 @@
-{"commit": "dc94484418d1f38569f142d553208c8a8a711419", "date": "2026-12-31", "methods": [
+{"commit": "2bb07ce389cbdb99eac1cea2132d313f55c16b9b", "date": "2026-12-31", "methods": [
   {"name": "MAGIC", "family": "magic", "qld": [0.1, 0.09, 0.112], "lds": [0.931, 0.925, 0.936], "token": [1.375, 1.348, 1.403], "span_natural": [0.239, 0.226, 0.253], "span_64": [0.226, 0.214, 0.24]},
   {"name": "MAGIC (cross-seed)", "family": "magic", "qld": [0.098, 0.087, 0.11], "lds": [0.829, 0.815, 0.84]},
   {"name": "Unrolled Gauss-Newton", "family": "magic", "qld": [0.084, 0.072, 0.096], "lds": [0.819, 0.806, 0.829], "token": [1.178, 1.145, 1.211]},
   {"name": "ASTRA-SOURCE", "family": "influence", "qld": [0.077, 0.066, 0.09], "lds": [0.702, 0.683, 0.718]},
   {"name": "EKFAC + CG", "family": "influence", "qld": [0.077, 0.066, 0.089], "lds": [0.685, 0.664, 0.702], "token": [1.014, 0.986, 1.043]},
   {"name": "Eigenvalue-corrected Shampoo + ASTRA", "family": "influence", "qld": [0.072, 0.061, 0.085], "lds": [0.625, 0.604, 0.643]},
-  {"name": "EKFAC + ASTRA", "family": "influence", "qld": [0.071, 0.06, 0.084], "lds": [0.629, 0.607, 0.647], "token": [0.907, 0.863, 0.943], "span_natural": [0.153, 0.14, 0.168], "span_64": [0.147, 0.133, 0.161]},
+  {"name": "EKFAC-ASTRA", "family": "influence", "qld": [0.071, 0.06, 0.084], "lds": [0.629, 0.607, 0.647], "token": [0.907, 0.863, 0.943], "span_natural": [0.153, 0.14, 0.168], "span_64": [0.147, 0.133, 0.161]},
   {"name": "Eigenvalue-corrected Shampoo", "family": "influence", "qld": [0.071, 0.06, 0.082], "lds": [0.517, 0.491, 0.539], "token": [0.922, 0.887, 0.957]},
   {"name": "SOURCE", "family": "influence", "qld": [0.071, 0.06, 0.084], "lds": [0.473, 0.446, 0.498], "token": [0.908, 0.877, 0.942]},
   {"name": "EKFAC", "family": "influence", "qld": [0.07, 0.058, 0.082], "lds": [0.454, 0.426, 0.479], "token": [0.863, 0.833, 0.894], "span_natural": [0.135, 0.121, 0.149], "span_64": [0.129, 0.116, 0.143]},
