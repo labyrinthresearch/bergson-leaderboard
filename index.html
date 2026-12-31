@@ -111,7 +111,7 @@
     border: 1px solid #c9c7be;
     border-radius: 6px;
   }
-  #tip table, #table table {
+  #tip table, #table table, #times table {
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
   }
@@ -127,6 +127,30 @@
   }
   #table div {
     overflow-x: auto;
+  }
+  #times {
+    overflow-x: auto;
+  }
+  #times table {
+    font-size: 0.88rem;
+  }
+  #times caption {
+    text-align: left;
+    font-size: 13px;
+    padding-bottom: 6px;
+  }
+  #times th, #times td {
+    padding: 6px 28px 6px 0;
+    border-bottom: 1px solid #e1e0d9;
+    text-align: right;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  #times th {
+    color: #6f6d67;
+  }
+  #times th:first-child, #times td:first-child {
+    text-align: left;
   }
   #table table {
     font-size: 0.8rem;
@@ -169,6 +193,7 @@
   <figure class="chart" id="lds"></figure>
   <div class="filters" id="qld-series"></div>
   <figure class="chart" id="qld"></figure>
+  <figure id="times"></figure>
   <details id="table"><summary>Table</summary><div></div></details>
   <div id="tip" role="tooltip" hidden></div>
   <noscript>

@@ -144,6 +144,24 @@
     }
   }
 
+  const duration = s => s >= 60 ? `${(s / 60).toFixed(s < 600 ? 1 : 0)} min` : s >= 10 ? `${s.toFixed(0)} s` : `${Number(s.toPrecision(2))} s`;
+
+  async function times() {
+    const {hardware, rows} = await (await fetch("timings.json")).json();
+    const t = make("table", {}, $("times"));
+    make("caption", {}, t, `Run time (${hardware})`);
+    const header = make("tr", {}, make("thead", {}, t));
+    for (const label of ["Method", "LDS", "One-off", "Per query"]) make("th", {}, header, label);
+    const body = make("tbody", {}, t);
+    for (const r of rows) {
+      const tr = make("tr", {}, body);
+      const m = methods.find(m => m.name === r.name);
+      make("td", {}, tr, r.label ?? m.label);
+      make("td", {}, tr, m.lds[0].toFixed(3));
+      for (const key of ["one_off", "per_query"]) make("td", {}, tr, r[key] === undefined ? "" : duration(r[key]));
+    }
+  }
+
   function draw() {
     hideTip();
     chart($("lds"), [LDS], "LDS (95% CI)", {domain: [0, 1], ticks: [0, 0.2, 0.4, 0.6, 0.8, 1]});
@@ -163,6 +181,7 @@
     key: s.key, label: s.label, icon: svg => marker(svg, 6, 6, s, "#6f6d67"),
   })), series);
   draw();
+  times();
   let width = $("lds").clientWidth;
   new ResizeObserver(() => {
     if ($("lds").clientWidth !== width) {

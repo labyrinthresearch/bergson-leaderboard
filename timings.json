@@ -1,0 +1,12 @@
+{
+  "hardware": "8x RTX A6000",
+  "rows": [
+    {"name": "MAGIC", "one_off": 204.5, "per_query": 584.6},
+    {"name": "ASTRA-SOURCE", "one_off": 1944.7, "per_query": 146.5},
+    {"name": "SOURCE", "one_off": 1956.1, "per_query": 13.99},
+    {"name": "EKFAC", "one_off": 298.0, "per_query": 3.771},
+    {"name": "EKFAC (P-SIFT, SRHT projection 1,048,576)", "label": "EKFAC P-SIFT 1M: index build", "one_off": 375},
+    {"name": "EKFAC (P-SIFT, SRHT projection 1,048,576)", "label": "EKFAC P-SIFT 1M: inner-product query", "per_query": 0.0263},
+    {"name": "Gradient dot product", "one_off": 67.9, "per_query": 1.484}
+  ]
+}
