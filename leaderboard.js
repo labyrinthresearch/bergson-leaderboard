@@ -96,7 +96,7 @@
       const row = make("g", {class: "row", tabindex: 0, role: "img", "aria-label": label}, svg);
       make("rect", {x: 0, y, width, height: h, class: "hit"}, row);
       make("text", narrow ? {x: left, y: y + 15, class: "name"}
-        : {x: left - 14, y: y + h / 2 + 4.5, "text-anchor": "end", class: "name"}, row, m.name);
+        : {x: left - 14, y: y + h / 2 + 4.5, "text-anchor": "end", class: "name"}, row, m.label);
       lanes.forEach((s, k) => {
         const cy = y + (narrow ? 20 : 2.5) + (k + 0.5) * LANE;
         const [v, a, b] = m[s.key];

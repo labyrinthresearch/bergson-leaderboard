@@ -59,6 +59,12 @@ def method_name(cell: str) -> str:
     return ALIASES.get(name) or name.replace(" (Adam)", "").replace("(Adam, ", "(")
 
 
+def rounded(match: re.Match) -> str:
+    """The number to two significant figures, as 1M or 130K."""
+    n = float(f"{int(match[0]):.2g}")
+    return f"{n / 1e6:g}M" if n >= 1e6 else f"{n / 1e3:g}K"
+
+
 def column_key(header: str, table: int) -> str:
     if "LDS" in header:
         return "lds"
@@ -92,6 +98,10 @@ def parse(rst: str) -> list[dict]:
                     row[key] = [float(x) for x in m.groups()]
                 elif value != "Not measured":
                     raise ValueError(f"Can't read {value!r} for {name!r}")
+    for row in methods.values():
+        name = row["name"]
+        row["name"] = re.sub(r"\d{5,}", lambda m: f"{int(m[0]):,}", name)
+        row["label"] = re.sub(r"\d{5,}", rounded, name)
     return list(methods.values())
 
 

@@ -26,7 +26,7 @@ FAMILIES = {
 
 # (label, family, LDS (lo, hi), QLD (lo, hi), per-token QLD (lo, hi) or None)
 ROWS = [
-    (m["name"], m["family"], m["lds"], m.get("qld"), m.get("token"))
+    (m["label"], m["family"], m["lds"], m.get("qld"), m.get("token"))
     for m in json.loads((Path(__file__).resolve().parent / "data.json").read_text())["methods"]
     if "lds" in m
 ]
