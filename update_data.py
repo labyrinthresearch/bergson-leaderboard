@@ -23,8 +23,11 @@ FAMILY_RULES = [
     (r"EKFAC|KFAC|Shampoo|SOURCE|LiSSA", "influence"),
 ]
 
-# Methods the docs name differently from table to table
-ALIASES = {"SOURCE (Adam, EKFAC)": "SOURCE (Adam)"}
+# Adam is the default, so only the rows without its correction say so
+ALIASES = {
+    "SOURCE": "SOURCE (no optimizer correction)",
+    "SOURCE (Adam, EKFAC)": "SOURCE",
+}
 
 VALUE = re.compile(r"(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]")
 
@@ -52,7 +55,7 @@ def list_tables(rst: str) -> list[list[list[str]]]:
 
 def method_name(cell: str) -> str:
     name = re.sub(r"`([^<`]+?) <[^>]+>`_", r"\1", cell).replace("``", "")
-    return ALIASES.get(name, name)
+    return ALIASES.get(name) or name.replace(" (Adam)", "").replace("(Adam, ", "(")
 
 
 def column_key(header: str, table: int) -> str:
@@ -82,6 +85,8 @@ def parse(rst: str) -> list[dict]:
             name = method_name(cell)
             row = methods.setdefault(name, {"name": name, "family": family(name)})
             for key, value in zip(keys, values, strict=True):
+                if key in row:
+                    raise ValueError(f"Two {key} values for {name!r}")
                 if m := VALUE.fullmatch(value):
                     row[key] = [float(x) for x in m.groups()]
                 elif value != "Not measured":
