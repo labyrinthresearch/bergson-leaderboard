@@ -30,6 +30,9 @@ ALIASES = {
     "SOURCE (Adam, EKFAC)": "SOURCE",
 }
 
+# TrackStar projects each of GPT-2's attributed modules to p x p
+MODULES = 48
+
 VALUE = re.compile(r"(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]")
 
 
@@ -56,7 +59,10 @@ def list_tables(rst: str) -> list[list[list[str]]]:
 
 def method_name(cell: str) -> str:
     name = re.sub(r"`([^<`]+?) <[^>]+>`_", r"\1", cell).replace("``", "")
-    return ALIASES.get(name) or name.replace(" (Adam)", "").replace("(Adam, ", "(")
+    name = ALIASES.get(name) or name.replace(" (Adam)", "").replace("(Adam, ", "(")
+    if name.startswith("TrackStar"):
+        name = re.sub(r"projection (16|32|64)\b", lambda m: f"projection {MODULES * int(m[1]) ** 2}", name)
+    return name
 
 
 def column_key(header: str, table: int) -> str:
