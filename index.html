@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bergson Finetuning Leaderboard</title>
+<title>Bergson GPT-2 Finetuning Leaderboard</title>
 <style>
   :root {
     --surface: #fcfcfb;
@@ -34,6 +34,125 @@
     width: 100%;
     height: auto;
   }
+  .filters {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 0;
+    margin-bottom: 14px;
+    background: var(--surface);
+  }
+  .filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--ink);
+    background: none;
+    border: 1px solid #c9c7be;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  .filters button:hover {
+    background: #f1f0ea;
+  }
+  .filters button[aria-pressed="false"] {
+    color: #6f6d67;
+    border-color: #e1e0d9;
+  }
+  .filters button[aria-pressed="false"] svg {
+    opacity: 0.25;
+  }
+  #qld-series {
+    position: static;
+    padding: 0;
+  }
+  .chart svg {
+    display: block;
+    font-family: inherit;
+  }
+  .grid {
+    stroke: #e1e0d9;
+  }
+  .tick {
+    font-size: 12px;
+    fill: #6f6d67;
+  }
+  .axis, .name, .value {
+    font-size: 13px;
+    fill: var(--ink);
+  }
+  .value {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .row .hit {
+    fill: transparent;
+  }
+  .row:hover .hit, .row:focus-visible .hit {
+    fill: #0b0b0b0a;
+  }
+  .row {
+    outline: none;
+  }
+  #tip {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+    padding: 8px 11px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    background: var(--surface);
+    border: 1px solid #c9c7be;
+    border-radius: 6px;
+  }
+  #tip table, #table table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  #tip td {
+    white-space: nowrap;
+    padding: 0 12px 0 0;
+  }
+  #table {
+    margin-bottom: 40px;
+  }
+  #table summary {
+    cursor: pointer;
+  }
+  #table div {
+    overflow-x: auto;
+  }
+  #table table {
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+  #table th, #table td {
+    padding: 5px 12px 5px 0;
+    border-bottom: 1px solid #e1e0d9;
+    text-align: left;
+    white-space: nowrap;
+  }
+  #table th, #table td:first-child {
+    white-space: normal;
+  }
+  #table th {
+    vertical-align: bottom;
+  }
+  #table th button {
+    text-align: left;
+    font: inherit;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
   footer {
     font-size: 0.85rem;
     color: var(--muted);
@@ -45,15 +164,18 @@
 </head>
 <body>
 <main>
-  <h1>Bergson Finetuning Leaderboard</h1>
-  <figure>
-    <img src="figures/lds_leaderboard.png"
-         alt="Dot plot of LDS with 95% confidence intervals per attribution method, colored by method family">
-  </figure>
-  <figure>
-    <img src="figures/qld_leaderboard.png"
-         alt="Dot plot of proponent QLD with 95% confidence intervals per attribution method on a log axis, with per-sequence and per-token series">
-  </figure>
+  <h1>Bergson GPT-2 Finetuning Leaderboard</h1>
+  <div class="filters" id="families"></div>
+  <figure class="chart" id="lds"></figure>
+  <div class="filters" id="qld-series"></div>
+  <figure class="chart" id="qld"></figure>
+  <details id="table"><summary>Table</summary><div></div></details>
+  <div id="tip" role="tooltip" hidden></div>
+  <noscript>
+    <img src="figures/lds_leaderboard.png" alt="LDS per attribution method">
+    <img src="figures/qld_leaderboard.png" alt="Proponent QLD per attribution method">
+  </noscript>
+  <script src="leaderboard.js"></script>
   <footer>
     <a href="https://github.com/EleutherAI/bergson">EleutherAI/bergson</a> ·
     <a href="https://github.com/labyrinthresearch/bergson-leaderboard">plot source</a>
