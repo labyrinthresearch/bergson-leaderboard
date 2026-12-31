@@ -20,7 +20,7 @@
   const $ = id => document.getElementById(id);
   const families = new Set(Object.keys(FAMILIES));
   const series = new Set(QLD.map(s => s.key));
-  let sort = {key: "qld", ascending: false};
+  let sort = {key: "lds", ascending: false};
 
   const make = (tag, attrs = {}, parent, text) => {
     const svg = ["svg", "g", "line", "path", "rect", "text"].includes(tag);
